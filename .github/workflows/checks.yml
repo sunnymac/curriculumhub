@@ -1,0 +1,14 @@
+name: CurriculumHub checks
+on: [push, pull_request]
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: dom
+      - run: find . -name '*.php' -print0 | xargs -0 -n1 php -l
+      - run: php tests/model-test.php
+      - run: node --check assets/admin.js && node --check assets/public.js && node --check assets/xlsx.js
