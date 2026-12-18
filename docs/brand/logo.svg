@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img"><title>CurriculumHub</title><g transform="scale(2.0)"><rect width="256" height="256" rx="55" fill="#0b2852"/>
+<path d="M32 79L45 84V179L118 203V216L32 189Z M224 79L211 84V179L138 203V216L224 189Z" fill="#518fff"/>
+<path d="M55 61L119 84V191L55 169Z" fill="#fff"/><path d="M201 61L137 84V191L201 169Z" fill="#58ded5"/>
+<circle cx="128" cy="47" r="17" fill="#58ded5"/><path d="M76 105L99 113M76 128L99 136" stroke="#0b2852" stroke-width="8" stroke-linecap="round"/></g></svg>
