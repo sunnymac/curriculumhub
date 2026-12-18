@@ -1,14 +1,25 @@
 name: CurriculumHub checks
-on: [push, pull_request]
+on: [push, pull_request, workflow_call]
+permissions:
+  contents: read
 jobs:
-  lint:
+  check:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['7.4', '8.2', '8.4']
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.2'
+          php-version: ${{ matrix.php }}
           extensions: dom
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - run: find . -name '*.php' -print0 | xargs -0 -n1 php -l
-      - run: php tests/model-test.php
-      - run: node --check assets/admin.js && node --check assets/public.js && node --check assets/xlsx.js
+      - run: php tests/model-test.php && php tests/redirect-test.php
+      - run: |
+          for f in assets/*.js tests/*.js; do node --check "$f"; done
+          for f in tests/*.js; do node "$f"; done
+      - run: python3 scripts/build.py
