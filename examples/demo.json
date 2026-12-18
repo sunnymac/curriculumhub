@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "revision": 0,
+  "programmes": [
+    {
+      "id": "demo",
+      "name": "Example degree"
+    }
+  ],
+  "departments": [
+    {
+      "id": "studio",
+      "programme": "demo",
+      "name": "Design Studio"
+    }
+  ],
+  "schemes": [
+    {
+      "id": "sample",
+      "name": "Practice curriculum",
+      "year": "2026",
+      "archived": false,
+      "resources": []
+    }
+  ],
+  "batches": [],
+  "fields": [],
+  "presets": [],
+  "semesterNotes": [],
+  "subjects": [
+    {
+      "id": "s0",
+      "name": "Pattern Lab",
+      "description": ""
+    },
+    {
+      "id": "s1",
+      "name": "Digital Sketching",
+      "description": ""
+    },
+    {
+      "id": "s2",
+      "name": "Colour Workshop",
+      "description": ""
+    },
+    {
+      "id": "s3",
+      "name": "Studio Practice",
+      "description": ""
+    },
+    {
+      "id": "s4",
+      "name": "Material Studies",
+      "description": ""
+    },
+    {
+      "id": "s5",
+      "name": "Portfolio Seminar",
+      "description": ""
+    }
+  ],
+  "offerings": [
+    {
+      "id": "o0",
+      "subject": "s0",
+      "scheme": "sample",
+      "departments": [
+        "studio"
+      ],
+      "semester": 3,
+      "code": "DEMO-1",
+      "credits": 4,
+      "marks": 130,
+      "status": "draft",
+      "role": "core",
+      "resources": [],
+      "custom": {},
+      "order": 0
+    },
+    {
+      "id": "o1",
+      "subject": "s1",
+      "scheme": "sample",
+      "departments": [
+        "studio"
+      ],
+      "semester": 3,
+      "code": "DEMO-2",
+      "credits": 4,
+      "marks": 130,
+      "status": "draft",
+      "role": "core",
+      "resources": [],
+      "custom": {},
+      "order": 1
+    },
+    {
+      "id": "o2",
+      "subject": "s2",
+      "scheme": "sample",
+      "departments": [
+        "studio"
+      ],
+      "semester": 3,
+      "code": "DEMO-3",
+      "credits": 4,
+      "marks": 130,
+      "status": "draft",
+      "role": "core",
+      "resources": [],
+      "custom": {},
+      "order": 2
+    },
+    {
+      "id": "o3",
+      "subject": "s3",
+      "scheme": "sample",
+      "departments": [
+        "studio"
+      ],
+      "semester": 3,
+      "code": "DEMO-4",
+      "credits": 4,
+      "marks": 130,
+      "status": "draft",
+      "role": "core",
+      "resources": [],
+      "custom": {},
+      "order": 3
+    },
+    {
+      "id": "o4",
+      "subject": "s4",
+      "scheme": "sample",
+      "departments": [
+        "studio"
+      ],
+      "semester": 3,
+      "code": "DEMO-5",
+      "credits": 3,
+      "marks": 130,
+      "status": "draft",
+      "role": "core",
+      "resources": [],
+      "custom": {},
+      "order": 4
+    },
+    {
+      "id": "o5",
+      "subject": "s5",
+      "scheme": "sample",
+      "departments": [
+        "studio"
+      ],
+      "semester": 3,
+      "code": "DEMO-6",
+      "credits": 3,
+      "marks": 130,
+      "status": "draft",
+      "role": "core",
+      "resources": [],
+      "custom": {},
+      "order": 5
+    }
+  ],
+  "settings": {
+    "redirects": false,
+    "targetPage": 0
+  }
+}
