@@ -1,0 +1,11 @@
+.DS_Store
+*.zip
+node_modules/
+*.log
+
+dist/
+.env*
+wp-config.php
+*.sql
+*.wpress
+__pycache__/

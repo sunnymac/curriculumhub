@@ -1,53 +1,113 @@
+![CurriculumHub banner](docs/brand/readme.png)
+
 # CurriculumHub
 
-**One syllabus page. Multiple programmes, departments, curricula and semesters.**
+<img src="docs/brand/logo.png" width="64" alt="CurriculumHub open book logo" align="right">
 
-CurriculumHub is a standalone, open-source WordPress plugin created for flexible institutional curriculum management. Developed by [Sanjay Makwana](https://github.com/sunnymac). It is designed to work with WordPress themes, Gutenberg Shortcode blocks and Elementor's Shortcode widget without editing theme files.
+**One Curriculum. One Platform. Endless Possibilities.**
 
-## Features
+An open-source academic curriculum management plugin for WordPress. Maintain one subject catalogue across departments while keeping each cohort's codes, assessment scheme and documents together.
 
-- Programme, department, curriculum version and admission-batch registry; shared master subjects and department-linked offerings.
-- Semester builder with teaching hours, credits, assessment components, elective slots/options, conditional courses, manual official totals, publication status, notes and custom fields.
-- Responsive public interface: automatic desktop table/mobile accordion, list and grid, subject search, global search, semester filters, shareable URLs and print-to-PDF via browser.
-- Resource links and embedded document preview with fallback, WordPress Media Library picker, optional virtual labs, paper formats and other links.
-- Design presets, global visibility switches, colour, spacing density, radius and text size.
-- Draft import from XLSX and CSV and full JSON backup/restore, revision snapshots, reports and a VSITR-specific legacy HTML migration assistant.
-- REST read endpoint, optional legacy redirects and developer documentation.
+![Latest release](https://img.shields.io/github/v/release/sunnymac/curriculumhub?include_prereleases)
+[![GPL-2.0-or-later](https://img.shields.io/badge/license-GPL--2.0--or--later-125791)](LICENSE)
+![Stars](https://img.shields.io/github/stars/sunnymac/curriculumhub)
+![Forks](https://img.shields.io/github/forks/sunnymac/curriculumhub)
+![Open issues](https://img.shields.io/github/issues/sunnymac/curriculumhub)
+![Release downloads](https://img.shields.io/github/downloads/sunnymac/curriculumhub/total)
+![Last commit](https://img.shields.io/github/last-commit/sunnymac/curriculumhub)
 
-## Requirements
+[Install](#installation) · [Quick start](#quick-start) · [Shortcode](#shortcode) · [Screenshots](#screenshots) · [Documentation](#documentation) · [Release notes](RELEASE-NOTES-v1.2.1.md)
 
-WordPress 6.2+, PHP 7.4+ (8.2+ recommended), a modern browser with JavaScript. PHP DOM is required for legacy HTML migration; manual entry and CSV/JSON do not require it. No paid dependencies or external JavaScript CDNs. The package has not been installed on a live WordPress instance in this delivery; use staging first.
+## About
 
-## Install
+A shared course can have one title, several department combinations and different marks in different years. Editing separate syllabus pages makes those differences hard to track. CurriculumHub stores the title once and attaches scheme-specific information to each offering. The catalogue runs on your WordPress site without a hosted CurriculumHub service.
 
-1. Download the WordPress release ZIP (not a ZIP containing an extra source folder).
-2. WordPress → Plugins → Add New → Upload Plugin → Choose ZIP → Install Now → Activate.
-3. Open **CurriculumHub** in the administrator menu. Create your programme, department and curriculum records. For VSITR, use the starter setup button and the migration tab.
-4. Create a test page with a Shortcode block or Elementor Shortcode widget. Paste `[curriculumhub]`. Use a full-width layout and disable the theme page title/banner if available.
-5. Add subjects and semester offerings; mark reviewed offerings as published; click **Save workspace**. Clear page caches and test the page.
+| Students | Administrators |
+|---|---|
+| Filter by programme, department, scheme, mapped batch and semester | Maintain programmes, cohorts, subjects and shared offerings |
+| Search by title or code across curricula | Prepare drafts, clone semesters and manage elective slots |
+| Switch between table, list and grid | Configure desktop and mobile fields separately |
+| Open resources, share a selection and print | Import Excel or CSV, export JSON and restore saved revisions |
+
+## Screenshots
+
+![Student filters and compact table](docs/screenshots/public-desktop.jpg)
+
+| Mobile cards | Administrator dashboard |
+|---|---|
+| <img src="docs/screenshots/mobilecards.jpg" width="205" alt="Mobile course cards"> | ![Dashboard counts](docs/screenshots/ch-dashboard.jpg) |
+
+![Expanded subject with PDF preview link](docs/screenshots/course-details.jpg)
+
+[Subject registry](docs/screenshots/subjects.jpg) · [Semester Builder](docs/screenshots/builder.jpg) · [Import and export](docs/screenshots/ch-import.jpg) · [Design Studio](docs/screenshots/CurriculumHub-Column-Settings.jpg) · [Reports](docs/screenshots/reports.jpg)
+
+## Installation
+
+Declared requirements are WordPress 6.2+, PHP 7.4+ and modern JavaScript. Prefer maintained versions. PHP DOM is required for optional legacy HTML import. Elementor is optional.
+
+1. Get **CurriculumHub-v1.2.1-WordPress.zip** from the release assets and verify its SHA-256. GitHub's generated source archive is intended for developers.
+2. Open **Plugins → Add New Plugin → Upload Plugin**, select the installation ZIP, install and activate.
+3. Open **CurriculumHub** with an administrator account. New installations start empty.
+
+## Quick start
+
+1. Create a programme, department, academic scheme and master subject. Map batches only when you know the correct admission rules.
+2. Add a draft offering in **Semester Builder**. Choose a semester and departments. Enter the code, hours, marks and syllabus URL. Apply the form and **Save workspace**.
+3. Verify the row, choose **Publish selected** and save again. Add the shortcode to a page and check it signed out.
+
+For a disposable sandbox, [six synthetic drafts](examples/demo.json) are available. Importing JSON replaces the workspace when saved.
+
+## Shortcode
 
 ```text
 [curriculumhub]
-[curriculumhub department="ce" scheme="nep" semester="3"]
-[curriculumhub layout="list"]
-[curriculumhub preset="YOUR_PRESET_ID"]
+[curriculumhub programme="demo" department="studio" scheme="sample" semester="3" layout="list"]
 ```
 
-Shortcode defaults can be changed by URL filters. These are starting selections, not access restrictions. Example: `/syllabus/?department=ce&scheme=nep&semester=3`.
+| Attribute | Value |
+|---|---|
+| programme, department, scheme | Registry IDs used as initial selections |
+| semester | 1 through 20 |
+| layout | auto, table, list or grid |
+| preset | Saved Design Studio preset ID |
+
+Filters set an initial view. Published information remains publicly accessible.
+
+## Managing a curriculum
+
+- **Configuration and revisions.** Reuse a master title for shared subjects. Clone selected offerings into a new scheme as drafts to preserve historical codes and marks.
+- **Resources.** Use Media Library or external URLs for syllabi, lab manuals, papers and other resources. Some PDFs open in a new tab.
+- **Import and export.** Use the first worksheet of the Excel template or UTF-8 CSV. Check skipped duplicates. Export JSON for full workspace recovery. History retains up to eight previous snapshots.
+- **Design.** Save colours, typography, density and layout presets. Each device has 17 switches. Mobile rules apply through 850 CSS pixels. Subject titles stay visible.
+- **Maintenance.** Keep a site backup including PDFs. Check status and signed-out results after each update.
 
 ## Documentation
 
-- [Administrator guide](docs/ADMIN-GUIDE.md)
-- [VSITR migration and verification](docs/VSITR-MIGRATION.md)
-- [Architecture and data model](docs/ARCHITECTURE.md)
-- [GitHub and release workflow](docs/GITHUB.md)
-- [Developer/AI handover](AGENTS.md)
-- [Changelog](CHANGELOG.md)
+| For | Guides |
+|---|---|
+| Students and staff | [User guide](docs/USER-GUIDE.md) · [Administrator guide](docs/ADMIN-GUIDE.md) · [Customization](docs/CUSTOMIZATION.md) |
+| Site owners | [Installation](docs/INSTALLATION.md) · [Migration](docs/MIGRATION-GUIDE.md) · [Recovery](docs/BACKUP-RESTORE.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) |
+| Developers | [Architecture](docs/ARCHITECTURE.md) · [Storage](docs/DATABASE-SCHEMA.md) · [API](docs/API-REFERENCE.md) · [Development](docs/DEVELOPER-GUIDE.md) · [AI handover](AGENTS.md) |
+| Maintainers | [Tests](docs/TEST-REPORT.md) · [Deployment](docs/DEPLOYMENT.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md) |
 
-## Current boundaries
+## Compatibility and limitations
 
-The first release uses one non-autoloaded WordPress option for the curriculum workspace and eight history snapshots; it is suited to modest institutional datasets, not an unlimited-scale SIS. XLSX supports a flat first-worksheet template, not arbitrary university workbooks, merged layouts or formula evaluation; CSV is the fallback. Elementor/Gutenberg use standard shortcode integration, not a dedicated widget/block. Print-to-PDF is browser-based, not server PDF generation. Design presets apply through shortcode; no granular department-level permission or visibility override engine, automated link checker, curriculum comparison UI, or institution-wide faculty integration is included. No background migration or automatic publishing is performed. Imported HTML must be verified; first-year branch and elective allocations are not inferred as official.
+The 1.2.1 upgrade was exercised on WordPress 6.6.2 with PHP 7.4.33 and Elementor. JavaScript fixtures passed. Clean installation, independent restore, PHP matrix and broader browser tests remain pending. See the [test report](docs/TEST-REPORT.md).
 
-## Contributing and license
+The editor saves a whole workspace, capped at 6 MB per save. Excel interchange is a flat template. Official totals require human review. External document hosts control access. The optional legacy adapter is site-specific and disabled by default. Use the screenshots above as a walkthrough.
 
-Issues and pull requests are welcome. Use anonymized fixtures and never commit WordPress credentials, backups with private data, or unpublished documents. Please star the project if it helps your institution. GPL-2.0-or-later; see [LICENSE](LICENSE). University syllabus files remain subject to their original owners' rights and are linked, not redistributed.
+## FAQ
+
+**Do I need a page builder?** A WordPress Shortcode block works independently.
+
+**Can I hide individual columns on phones?** Yes. Use Design Studio → Column visibility. Display settings cannot protect confidential information.
+
+**Will editing a subject change old semesters?** Changing its master title affects linked offerings. Create a separate master if the old title must stay intact.
+
+## Community and citation
+
+Read [Contributing](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). Use Issues for reproducible bugs and feature requests. Follow [Security](SECURITY.md) privately for vulnerabilities.
+
+Distributed under [GPL-2.0-or-later](LICENSE). Cite the software using [CITATION.cff](CITATION.cff). For example, Makwana, S. (2026). *CurriculumHub* (v1.2.1) [WordPress plugin].
+
+Developed and maintained by [Sanjay Makwana](https://github.com/sunnymac). If CurriculumHub helps your department, please star the repository.

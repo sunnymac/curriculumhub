@@ -1,0 +1,15 @@
+global.window={};require('../assets/columns.js');
+const fs=require('fs'),assert=require('assert');
+const js=fs.readFileSync(__dirname+'/../assets/public.js','utf8');
+const render=new Function('s','d','state','heading','details','E','num','safe','labels','rows',js.slice(js.indexOf('function inlineInfo'),js.indexOf('function render('))+';return table(rows)');
+const d=process.argv[2]?JSON.parse(fs.readFileSync(process.argv[2])):{fields:[{id:'effective',visible:true,name:'Year'}],offerings:[{id:'s1',duration:3,resources:[{url:'test.pdf',type:'syllabus'}],custom:{effective:'2017–18'}}]};
+const rows=d.offerings;
+const table=flag=>render(window.CHUB_COLUMNS.resolve({showCustom:true,showMarks:true,showResources:true,showTableDetails:flag},'desktop'),d,{open:new Set(rows.map(x=>x.id))},()=>'',()=>'',String,String,String,{},rows);
+const compact=table(false),full=table(true);
+assert(!/data-detail|>Details<|ch-expanded/.test(compact));
+assert(compact.includes('2017–18') && compact.includes('Exam duration 3 h'));
+assert.equal((compact.match(/<tr>/g)||[]).length,rows.length+1);
+assert.equal((full.match(/data-detail=/g)||[]).length,rows.length);
+for(const row of rows)for(const resource of row.resources)assert(compact.includes(resource.url));
+assert(!js.includes('Includes drafts pending academic verification'));
+console.log(rows.length+' compact and optional expanded rows passed');

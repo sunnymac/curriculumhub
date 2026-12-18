@@ -2,7 +2,7 @@
 /**
  * Plugin Name: CurriculumHub
  * Description: Central academic curriculum, syllabus and resources management with responsive public views.
- * Version: 1.0.0
+ * Version: 1.2.1
  * Author: Sanjay Makwana
  * Author URI: https://github.com/sunnymac
  * License: GPL-2.0-or-later
@@ -11,7 +11,7 @@
  * Text Domain: curriculumhub
  */
 if (!defined('ABSPATH')) exit;
-define('CHUB_VERSION','1.0.0'); define('CHUB_DIR',plugin_dir_path(__FILE__)); define('CHUB_URL',plugin_dir_url(__FILE__));
+define('CHUB_VERSION','1.2.1'); define('CHUB_DIR',plugin_dir_path(__FILE__)); define('CHUB_URL',plugin_dir_url(__FILE__));
 require_once CHUB_DIR.'includes/model.php';
 require_once CHUB_DIR.'includes/migration.php';
 require_once CHUB_DIR.'includes/admin.php';

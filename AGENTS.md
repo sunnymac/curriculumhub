@@ -1,3 +1,22 @@
 # CurriculumHub developer / AI handover
 
 Read README, docs/ARCHITECTURE.md and docs/ADMIN-GUIDE.md before changing code. Maintain PHP 7.4 syntax compatibility and avoid unbundled CDN dependencies. Preserve `curriculumhub` slug, shortcode, option keys, public API, published/draft distinction, stable record IDs and historical scheme data. Always update server-side validation when introducing fields, frontend rendering and XLSX/CSV/JSON behavior; document migration and test paths. Never publish imported records automatically, infer official curriculum rules or remove legacy URLs without an approved migration. Sanitize and escape every user-supplied value, enforce manage_options plus nonce for mutations, and avoid arbitrary remote URL fetching. Test 320px mobile and desktop, keyboard focus, empty states, shared subjects, electives, archive filtering, draft exclusion, backup/restore and concurrent edits. Use GitHub issues for planned additions; update CHANGELOG and version for releases. No credentials or production database dumps in Git. Run `php tests/model-test.php`, `find . -name '*.php' -exec php -l {} \;`, `node --check assets/admin.js`, `node --check assets/public.js` before packaging. Full WordPress integration testing on staging is required before production use.
+
+## Working map
+
+1. Read docs/DATABASE-SCHEMA.md and docs/API-REFERENCE.md before schema or route changes. curriculumhub.php defines the version, paths, includes and activation hook. includes/model.php owns defaults, normalization, validation, compare-and-update, history and guest projection. Never assume a fresh site has a programme.
+2. includes/admin.php registers the capability-protected screen, scripts, localized workspace and AJAX actions. assets/admin.js stages browser edits, supports templates and submits whole-workspace revisions. assets/xlsx.js handles flat spreadsheets. includes/migration.php contains optional fixed-source parsing. Keep it opt-in. Never run it on production to test changes.
+3. includes/public.php registers the shortcode, public REST GET and early redirects. assets/public.js renders the JSON projection, filters, history and document controls. assets/review.js handles private layout checks. assets/columns.js is shared by both renderers. Maintain matching CSS breakpoints and separate admin/public styles.
+4. The stored schema joins programmes to departments, schemes to batches and subject masters to department sets through offerings. Semester notes and visible field definitions also reference schemes. Published parents can expose resources and notes. Check guest payloads as well as rendered markup. Never use CSS for access control.
+
+## Making a change
+
+Work on a branch with synthetic data. Reproduce the issue in tests first. Use WordPress naming, readable PHP, chub_ prefixes and scoped CSS. Preserve null versus zero and stable IDs. For a new field update defaults, validation, guest projection, editor, device fallback, rendering, reports and import/export as appropriate. Review old presets and JSON backups. Protect all writes with capability checks, nonces and revision checks. Escape for each output context. Keep queries prepared, remote hosts constrained and secrets outside source. Avoid introducing build dependencies without explaining why.
+
+## Migration policy
+
+Schema 1 has no upgrade runner. Prefer additive read-time defaults. For a breaking change design an explicit idempotent version step that runs on upgrades as well as activation. Preserve the original export, verify source schema and revision, transform a copy, validate foreign keys, counts, resources, status and settings, then commit conditionally. Handle older history entries and JSON restores. Refuse unknown future schemas. Test interruption, rerun and rollback on staging. Never reset the workspace to defaults on a parse error.
+
+## Review and release
+
+Run docs/DEVELOPER-GUIDE.md, including PHP, JS and staging tests. Record actual results and gaps in docs/TEST-REPORT.md. Update affected guides, screenshots, examples and CHANGELOG.md. Use patch for compatible fixes, minor for compatible features and major for breaking changes. Keep the plugin header, constant, readme, CITATION.cff and v-prefixed tag aligned. Run scripts/build.py from a clean checkout. Update its allowlist when adding runtime files. Compare ZIP paths and bytes, review privacy, test the exact archive and follow docs/DEPLOYMENT.md. Never publish a repository, release or live site without maintainer authorization.

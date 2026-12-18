@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite the version of CurriculumHub you used."
+type: software
+title: CurriculumHub
+authors:
+  - family-names: Makwana
+    given-names: Sanjay
+    website: "https://github.com/sunnymac"
+version: "1.2.1"
+date-released: 2026-12-17
+repository-code: "https://github.com/sunnymac/curriculumhub"
+license: GPL-2.0-or-later
+keywords: [wordpress, curriculum, syllabus, higher-education]
